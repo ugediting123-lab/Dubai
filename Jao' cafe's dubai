@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jao’s Café Dubai | Elegant Breakfast</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#f7f4ef;
+  --beige:#efe7dd;
+  --mocha:#5c4033;
+  --rose:#b76e79;
+  --dark:#1f1a17;
+  --white:#ffffff;
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  line-height:1.6;
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display',serif;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* NAVBAR */
+header{
+  position:fixed;
+  width:100%;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(8px);
+  box-shadow:0 3px 15px rgba(0,0,0,0.05);
+  z-index:1000;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:var(--mocha);
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--dark);
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--rose);
+}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.hamburger span{
+  height:2px;
+  width:25px;
+  background:var(--dark);
+  margin:4px 0;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:20px;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+  position:relative;
+  color:var(--white);
+  max-width:700px;
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:18px;
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:12px 28px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-weight:500;
+  margin:5px;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:var(--rose);
+  color:var(--white);
+}
+
+.btn-primary:hover{
+  background:var(--mocha);
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--white);
+  color:var(--white);
+}
+
+.btn-outline:hover{
+  background:var(--white);
+  color:var(--dark);
+}
+
+/* SECTIONS */
+section{
+  padding:90px 0;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:34px;
+}
+
+/* MENU */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.menu-card{
+  background:var(--white);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+  transition:.4s;
+  opacity:0;
+  transform:translateY(20px);
+}
+
+.menu-card.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.menu-card:hover{
+  transform:translateY(-8px);
+}
+
+.menu-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.menu-content{
+  padding:22px;
+}
+
+.menu-content h3{
+  font-size:18px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.menu-content p{
+  font-size:14px;
+  margin-top:8px;
+  color:#555;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:.4s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* ABOUT */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.about img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* LOCATION */
+.location{
+  background:var(--beige);
+  text-align:center;
+  padding:70px 20px;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  color:var(--white);
+  text-align:center;
+  padding:50px 20px;
+}
+
+footer h3{
+  margin-bottom:15px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{
+    position:absolute;
+    top:70px;
+    right:-100%;
+    flex-direction:column;
+    background:var(--white);
+    width:200px;
+    padding:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+    transition:.3s;
+  }
+
+  .nav-links.active{
+    right:20px;
+  }
+
+  .hamburger{
+    display:flex;
+  }
+
+  .about{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Jao’s Café Dubai</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#location">Location</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Crisp Mornings. Refined Flavors.</h1>
+    <p>Elegant Breakfast. Premium Experience in Dubai.</p>
+    <button class="btn btn-primary">View Menu</button>
+    <button class="btn btn-outline">Reserve Table</button>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="container">
+    <h2 class="section-title">Signature Breakfast</h2>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80">
+        <div class="menu-content">
+          <h3>Cheesy Omelette Shakshouka <span>79 AED</span></h3>
+          <p>Rich tomato base with melted cheese & artisan eggs.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80">
+       <div class="menu-content">
+          <h3>Joe’s Breakfast <span>85 AED</span></h3>
+          <p>Signature deluxe platter with croissant & fruits.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1559622214-f8a9850965bb?auto=format&fit=crop&w=800&q=80">
+        <div class="menu-content">
+          <h3>Egg Benedict <span>79 AED</span></h3>
+          <p>Poached eggs with hollandaise & brioche.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80">
+        <div class="menu-content">
+          <h3>Avocado & Toast <span>69 AED</span></h3>
+          <p>Fresh smashed avocado on sourdough.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pancakes">
+        <div class="menu-content">
+          <h3>Pancakes <span>73 AED</span></h3>
+          <p>Fluffy stack with maple & berries.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80">
+        <div class="menu-content">
+          <h3>French Toast <span>69 AED</span></h3>
+          <p>Golden brioche with caramel glaze.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Spanish Omelette">
+        <div class="menu-content">
+          <h3>Spanish Omelette <span>69 AED</span></h3>
+          <p>Classic tortilla with herbs & olive oil.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80">
+        <div class="menu-content">
+          <h3>Healthy Breakfast <span>73 AED</span></h3>
+          <p>Granola, yogurt, fruits & fresh juice.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Featured Dishes</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?auto=format&fit=crop&w=800&q=80">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80">
+      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80">
+    <div>
+      <h2>About Jao’s Café</h2>
+      <p>
+        Located in Dubai, Jao’s Café offers a refined breakfast experience inspired by artisan European bakeries.
+        Premium ingredients, elegant ambiance, and skyline views create mornings worth remembering.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="location" class="location">
+  <h2>Dubai Skyline Ambiance</h2>
+  <p>Luxury outdoor seating with breathtaking city views.</p>
+</section>
+
+<footer>
+  <h3>Jao’s Café Dubai</h3>
+  <p>Dubai, United Arab Emirates</p>
+  <p>+971 50 000 0000</p>
+  <p>Instagram: @jaoscafedubai</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* Scroll Fade Animation */
+const cards = document.querySelectorAll('.menu-card');
+window.addEventListener('scroll', ()=>{
+  cards.forEach(card=>{
+    const rect = card.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50){
+      card.classList.add('visible');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
